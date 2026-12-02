@@ -4,30 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#171D2E">
-    <title>Anar | Web Programming Portfolio</title>
+    <meta name="theme-color" content="#111827">
+    <meta name="description" content="Batsuren Anar's personal portfolio — Computer Engineering student at Gachon University.">
+    <title>Batsuren Anar | Developer Portfolio</title>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.3.1",
+            "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react"
+        }
+    }
+    </script>
 
     <style>
         :root {
             color-scheme: dark;
-            --bg: #171D2E;
-            --surface: #202941;
-            --surface-light: #293550;
-            --text: #EDF0FF;
-            --muted: #AAB5D0;
-            --accent: #A78BFA;
-            --border: #394763;
+            --bg: #111827;
+            --bg-secondary: #151e30;
+            --surface: #1c2940;
+            --surface-hover: #253550;
+            --text: #f4f3ff;
+            --muted: #a5b1ca;
+            --accent: #b69aff;
+            --accent-strong: #9875f5;
+            --border: rgba(176, 157, 255, 0.17);
+            --glow: rgba(167, 139, 250, 0.13);
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
         }
 
         [data-theme="light"] {
             color-scheme: light;
-            --bg: #F5F3FF;
-            --surface: #FFFFFF;
-            --surface-light: #EDE9FE;
-            --text: #24203A;
-            --muted: #68627D;
-            --accent: #7652C8;
-            --border: #DDD6F2;
+            --bg: #f7f6fc;
+            --bg-secondary: #efedfa;
+            --surface: #ffffff;
+            --surface-hover: #f0ebff;
+            --text: #242039;
+            --muted: #6e6882;
+            --accent: #7956ce;
+            --accent-strong: #6844c2;
+            --border: rgba(121, 86, 206, 0.18);
+            --glow: rgba(121, 86, 206, 0.08);
+            --shadow: 0 18px 45px rgba(48, 35, 90, 0.07);
         }
 
         * {
@@ -36,6 +54,7 @@
 
         html {
             scroll-behavior: smooth;
+            scroll-padding-top: 90px;
         }
 
         body {
@@ -44,6 +63,7 @@
             color: var(--text);
             font-family: Arial, Helvetica, sans-serif;
             line-height: 1.7;
+            transition: background 0.25s, color 0.25s;
         }
 
         a {
@@ -51,160 +71,421 @@
             text-decoration: none;
         }
 
+        button {
+            font: inherit;
+        }
+
+        .container {
+            max-width: 1120px;
+            width: calc(100% - 48px);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
         header {
             position: sticky;
             top: 0;
-            z-index: 10;
-            background: var(--bg);
+            z-index: 20;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
-            backdrop-filter: blur(12px);
         }
 
         nav {
-            max-width: 1100px;
-            margin: auto;
-            padding: 18px 24px;
+            min-height: 76px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
         }
 
-        nav > a {
+        .brand {
+            color: var(--accent);
             font-size: 1.3rem;
             font-weight: 800;
-            color: var(--accent);
+            letter-spacing: -0.5px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 24px;
-            flex-wrap: wrap;
+            gap: 27px;
         }
 
-        .nav-links a {
+        .nav-links > a {
             color: var(--muted);
+            font-size: 0.93rem;
+            font-weight: 600;
+            transition: color 0.2s;
         }
 
-        .nav-links a:hover {
+        .nav-links > a:hover {
             color: var(--accent);
         }
 
         #theme-toggle {
-            background: var(--surface);
-            color: var(--accent);
             border: 1px solid var(--border);
-            padding: 8px 13px;
-            border-radius: 20px;
+            border-radius: 30px;
+            background: var(--surface);
+            color: var(--text);
+            padding: 9px 15px;
             cursor: pointer;
             font-weight: 600;
+            transition: 0.2s;
         }
 
         #theme-toggle:hover {
-            background: var(--surface-light);
+            border-color: var(--accent);
+            background: var(--surface-hover);
         }
 
-        main {
-            max-width: 1100px;
-            margin: auto;
-            padding: 50px 24px;
-        }
-
-        section {
-            margin-bottom: 90px;
-            scroll-margin-top: 90px;
-        }
+        /* HERO */
 
         .hero {
-            min-height: 420px;
-            display: flex;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
             align-items: center;
-            gap: 55px;
+            gap: 50px;
+            min-height: 470px;
+            margin-top: 45px;
+            padding: 65px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            background:
+                radial-gradient(ellipse at 90% 10%, var(--glow), transparent 48%),
+                linear-gradient(135deg, var(--surface), var(--bg-secondary));
+            box-shadow: var(--shadow);
         }
 
-        .hero-image img {
-            width: 190px;
-            height: 190px;
-            object-fit: cover;
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            right: -100px;
+            bottom: -140px;
             border-radius: 50%;
-            border: 4px solid var(--accent);
-            box-shadow: 0 0 35px rgba(167, 139, 250, 0.2);
+            border: 1px solid var(--border);
+            box-shadow: 0 0 0 35px var(--glow),
+                        0 0 0 70px var(--glow);
+            pointer-events: none;
         }
 
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .hero-content > p:first-child {
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
             color: var(--accent);
-            font-size: 0.85rem;
-            font-weight: 700;
+            font-size: 0.78rem;
+            font-weight: 800;
             letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 22px;
+            height: 2px;
+            background: var(--accent);
         }
 
         h1 {
-            font-size: clamp(2.4rem, 6vw, 4rem);
-            line-height: 1.15;
-            margin: 15px 0;
+            margin: 20px 0 15px;
+            font-size: clamp(2.7rem, 5vw, 4.4rem);
+            line-height: 1.08;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            max-width: 570px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .primary-button,
+        .secondary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 21px;
+            border-radius: 12px;
+            font-size: 0.93rem;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .primary-button {
+            background: var(--accent);
+            color: #171329;
+            border: 1px solid var(--accent);
+        }
+
+        .primary-button:hover {
+            background: var(--accent-strong);
+            transform: translateY(-3px);
+        }
+
+        .secondary-button {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .secondary-button:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .profile-area {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-ring {
+            width: 205px;
+            height: 205px;
+            display: grid;
+            place-items: center;
+            padding: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), transparent, var(--accent-strong));
+            box-shadow: 0 0 55px var(--glow);
+        }
+
+        .profile-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--surface);
+        }
+
+        .profile-name {
+            margin: 20px 0 2px;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .profile-caption {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .location-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 12px;
+            padding: 7px 13px;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            background: var(--surface);
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-top: 22px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+        }
+
+        .stat-number {
+            display: block;
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section.content-section {
+            margin-top: 105px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 0.77rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
+            margin: 7px 0 10px;
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            letter-spacing: -1px;
         }
 
-        .hero-content p:not(:first-child) {
+        .section-description {
+            max-width: 650px;
+            margin: 0;
             color: var(--muted);
-            font-size: 1.05rem;
         }
 
-        #skills > p {
+        /* ABOUT */
+
+        .about-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            padding: 35px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-card p {
+            margin: 0 0 17px;
             color: var(--muted);
+        }
+
+        .about-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-highlight {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .info-row {
+            padding: 17px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .info-label {
+            display: block;
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-weight: 700;
+        }
+
+        /* SKILLS */
+
+        .skills-panel {
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
         }
 
         .skills-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
+            gap: 11px;
         }
 
-        .skills-list span {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--accent);
-            padding: 10px 18px;
+        .filter-button {
+            padding: 10px 17px;
             border-radius: 30px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
             transition: 0.2s ease;
         }
 
-        .skills-list span:hover {
-            background: var(--surface-light);
-            transform: translateY(-3px);
+        .filter-button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
         }
 
-        .projects-intro {
+        .filter-button[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #171329;
+            box-shadow: 0 5px 18px var(--glow);
+        }
+
+        .skills-hint {
+            margin: 19px 0 0;
             color: var(--muted);
-            margin-bottom: 28px;
+            font-size: 0.83rem;
+        }
+
+        /* PROJECTS */
+
+        .projects-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 23px;
+        }
+
+        .filter-status {
+            color: var(--muted);
+            font-size: 0.85rem;
         }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
 
         .project-card {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
+            min-height: 320px;
+            padding: 28px;
+            border-radius: 20px;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 25px;
+            box-shadow: var(--shadow);
             transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
@@ -213,20 +494,41 @@
             border-color: var(--accent);
         }
 
+        .project-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
         .project-number {
             color: var(--accent);
             font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+        }
+
+        .project-symbol {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--accent);
+            font-size: 1.15rem;
         }
 
         .project-card h3 {
+            margin: 22px 0 10px;
             font-size: 1.3rem;
-            margin-bottom: 8px;
+            line-height: 1.4;
         }
 
         .project-card p {
+            margin: 0;
             color: var(--muted);
+            font-size: 0.93rem;
             flex: 1;
         }
 
@@ -234,70 +536,199 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin: 12px 0 20px;
+            margin: 21px 0;
         }
 
         .project-tags span {
-            background: var(--surface-light);
             padding: 5px 10px;
             border-radius: 20px;
-            font-size: 0.8rem;
+            background: var(--bg-secondary);
             color: var(--muted);
+            font-size: 0.76rem;
         }
 
-        .project-card > a {
-            color: var(--accent);
-            font-weight: 700;
-            margin-top: 8px;
-        }
-        #about p {
-    color: var(--muted);
-    max-width: 800px;
-}
-
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            color: var(--muted);
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 17px;
+            padding-top: 16px;
             border-top: 1px solid var(--border);
         }
 
-        @media (max-width: 850px) {
-            .projects-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .project-links a {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
-        @media (max-width: 650px) {
-            nav {
-                flex-direction: column;
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            padding: 45px 20px;
+            text-align: center;
+            border: 1px dashed var(--border);
+            border-radius: 18px;
+            color: var(--muted);
+        }
+
+        /* CONTACT */
+
+        .contact-card {
+            position: relative;
+            overflow: hidden;
+            padding: 48px 35px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 120%, var(--glow), transparent 60%),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+        }
+
+        .contact-card h2 {
+            margin-top: 10px;
+        }
+
+        .contact-card p {
+            max-width: 570px;
+            margin: 0 auto 25px;
+            color: var(--muted);
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 100px;
+            padding: 27px 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 45px 30px;
             }
 
-            .nav-links {
-                gap: 16px;
+            .hero-actions {
                 justify-content: center;
             }
 
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                gap: 25px;
-                padding-top: 30px;
+            .profile-area {
+                grid-row: 1;
             }
 
-            .hero-image img {
-                width: 155px;
-                height: 155px;
+            .about-card {
+                grid-template-columns: 1fr;
             }
 
-            main {
-                padding: 30px 20px;
+            .projects-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 550px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 600px) {
+            .container {
+                width: calc(100% - 32px);
+            }
+
+            nav {
+                min-height: auto;
+                padding: 15px 0;
+                flex-direction: column;
+                gap: 13px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
+
+            .nav-links > a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                margin-top: 22px;
+                padding: 35px 20px;
+                border-radius: 22px;
+            }
+
+            .profile-ring {
+                width: 165px;
+                height: 165px;
+            }
+
+            h1 {
+                font-size: 2.7rem;
+                letter-spacing: -1.5px;
+            }
+
+            .stats {
+                gap: 9px;
+            }
+
+            .stat-card {
+                padding: 13px 7px;
+            }
+
+            .stat-number {
+                font-size: 1.2rem;
+            }
+
+            .stat-label {
+                font-size: 0.7rem;
+            }
+
+            section.content-section {
+                margin-top: 75px;
+            }
+
+            .about-card,
+            .skills-panel {
+                padding: 22px;
+            }
+
+            .projects-topline {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .project-card {
+                padding: 23px;
+            }
+
+            .contact-card {
+                padding: 35px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
@@ -306,13 +737,15 @@
 <body>
 
     <header>
-        <nav>
-            <a href="#home">Anar</a>
+        <nav class="container">
+            <a class="brand" href="#home">ANAR<span>.</span></a>
 
             <div class="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+
                 <button id="theme-toggle" type="button" aria-pressed="false">
                     ☀ Light mode
                 </button>
@@ -320,185 +753,193 @@
         </nav>
     </header>
 
-    <main>
+    <main class="container">
 
-        <section id="home">
-            <div class="hero">
-                <div class="hero-image">
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <span class="eyebrow">Web Programming Student</span>
+
+                <h1>
+                    Hi, I'm<br>
+                    <span class="gradient-text">Batsuren Anar.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I'm a Computer Engineering student at Gachon University
+                    interested in software development, technology, and
+                    building useful digital experiences.
+                    I enjoy solving problems and improving my skills
+                    through practical projects.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="primary-button" href="#projects">
+                        Explore My Work ↗
+                    </a>
+
+                    <a class="secondary-button"
+                       href="https://github.com/The-Anar"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub Profile ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="profile-area">
+                <div class="profile-ring">
                     <img
                         src="https://github.com/The-Anar.png"
                         alt="Profile picture of Batsuren Anar"
-                        width="180"
+                        width="190"
+                        height="190"
                     >
                 </div>
 
-                <div class="hero-content">
-                    <p>WEB PROGRAMMING STUDENT · GACHON UNIVERSITY</p>
+                <div class="profile-name">Batsuren Anar</div>
 
-                    <h1>Hi, I'm Batsuren Anar.</h1>
+                <div class="profile-caption">
+                    Computer Engineering Student
+                </div>
 
+                <div class="location-pill">
+                    🎓 Gachon University
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STATS -->
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">2026</span>
+                <span class="stat-label">Academic Year</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-number">HTML · CSS · JS</span>
+                <span class="stat-label">Web Technologies</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-number">React</span>
+                <span class="stat-label">Learning & Building</span>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+
+        <section class="content-section" id="about">
+
+            <div class="section-heading">
+                <span class="section-label">01 / About</span>
+                <h2>A little about me.</h2>
+                <p class="section-description">
+                    My background, interests, and what I'm working towards.
+                </p>
+            </div>
+
+            <div class="about-card">
+
+                <div>
                     <p>
-                        I'm a Computer Engineering student learning to build
-                        websites and software through programming, logical
-                        thinking, and practical projects.
+                        I'm a Computer Engineering student at Gachon
+                        University with an interest in software development
+                        and technology.
                     </p>
 
                     <p>
-                        I enjoy solving problems, learning new technologies,
-                        and improving my coding skills step by step.
+                        I enjoy logical problem-solving and learning how
+                        websites and applications work. Through my
+                        coursework and personal projects, I'm developing
+                        my skills in HTML, CSS, JavaScript, Python, and React.
                     </p>
+
+                    <p>
+                        My goal is to become a skilled software developer
+                        by continuously learning, building practical
+                        projects, and improving through experience.
+                    </p>
+                </div>
+
+                <div class="about-highlight">
+
+                    <div class="info-row">
+                        <span class="info-label">University</span>
+                        <span class="info-value">Gachon University</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Department</span>
+                        <span class="info-value">Computer Engineering</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Main Interest</span>
+                        <span class="info-value">Software Development</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Currently Learning</span>
+                        <span class="info-value">React & Web Development</span>
+                    </div>
+
                 </div>
             </div>
         </section>
-<section id="about">
-    <h2>About Me</h2>
 
-    <p>
-        I'm a Computer Engineering student at Gachon University
-        with an interest in software development and technology.
-    </p>
+        <!-- REACT APPLICATION -->
 
-    <p>
-        I enjoy logical problem-solving and learning how websites
-        and applications work. Through my coursework and personal
-        projects, I'm developing my skills in HTML, CSS, JavaScript,
-        and Python.
-    </p>
+        <div id="react-portfolio"></div>
 
-    <p>
-        My goal is to become a skilled software developer by
-        continuously learning, building practical projects,
-        and improving through experience.
-    </p>
-</section>
+        <!-- CONTACT -->
 
-        <section id="skills">
-            <h2>My Skills</h2>
+        <section class="content-section" id="contact">
 
-            <p>
-                Technologies and concepts I have been learning
-                through my Web Programming coursework.
-            </p>
+            <div class="contact-card">
+                <span class="section-label">04 / Contact</span>
 
-            <div class="skills-list">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-                <span>Python</span>
-                <span>Semantic HTML</span>
-                <span>Responsive Design</span>
-                <span>CSS Flexbox & Grid</span>
-                <span>Git & GitHub</span>
-                <span>Web Accessibility</span>
+                <h2>Let's connect.</h2>
+
+                <p>
+                    I'm always interested in learning, building projects,
+                    and connecting with people who enjoy technology.
+                    Feel free to explore my work on GitHub.
+                </p>
+
+                <a
+                    class="primary-button"
+                    href="https://github.com/The-Anar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visit My GitHub ↗
+                </a>
             </div>
-        </section>
 
-        <section id="projects">
-            <h2>My Projects</h2>
-
-            <p class="projects-intro">
-                Some of the projects I have worked on while learning
-                Web Programming and software development.
-            </p>
-
-            <div class="projects-grid">
-
-                <article class="project-card finora-card">
-                    <div class="project-number">01 / FINANCE APPLICATION</div>
-                    <h3>FINORA — Personal Finance Management System</h3>
-                    <p>
-                        A personal finance management application developed
-                        with Ankhorgil. It helps users track income and expenses,
-                        manage transactions, and organize their finances.
-                    </p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                        <span>Finance Dashboard</span>
-                    </div>
-                    <a href="https://the-anar.github.io/WEB-programming/FINORA-PROJECT/app/index.html"
-                       target="_blank" rel="noopener noreferrer">
-                        Explore Live App →
-                    </a>
-                    <a href="https://github.com/The-Anar/WEB-programming"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code →
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-number">02 / WEB DEVELOPMENT</div>
-                    <h3>Web Programming Portfolio</h3>
-                    <p>
-                        My coursework portfolio containing weekly topics,
-                        exercises, assignments, and practical web development
-                        projects from Gachon University.
-                    </p>
-                    <div class="project-tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-                    <a href="https://the-anar.github.io/WEB-programming/"
-                       target="_blank" rel="noopener noreferrer">
-                        View Live Website →
-                    </a>
-                    <a href="https://github.com/The-Anar/WEB-programming"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code →
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-number">03 / GIT & GITHUB</div>
-                    <h3>Week 9 Homework Website</h3>
-                    <p>
-                        A published homework homepage created to practice
-                        Git, GitHub repositories, commits, and GitHub Pages.
-                    </p>
-                    <div class="project-tags">
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>GitHub Pages</span>
-                    </div>
-                    <a href="https://the-anar.github.io/webpro-w9/"
-                       target="_blank" rel="noopener noreferrer">
-                        View Live Website →
-                    </a>
-                    <a href="https://github.com/The-Anar/webpro-w9"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code →
-                    </a>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-number">04 / PERSONAL PROJECT</div>
-                    <h3>Personal Portfolio</h3>
-                    <p>
-                        My personal website introducing my background,
-                        technical skills, and development progress as
-                        a Computer Engineering student.
-                    </p>
-                    <div class="project-tags">
-                        <span>Responsive Design</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                    </div>
-                    <a href="https://github.com/The-Anar/portfolio"
-                       target="_blank" rel="noopener noreferrer">
-                        View GitHub Repository →
-                    </a>
-                </article>
-
-            </div>
         </section>
 
     </main>
 
     <footer>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="https://github.com/The-Anar"
+               target="_blank"
+               rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+
         <p>© 2026 Batsuren Anar · Gachon University</p>
+        <p>Built with HTML, CSS, JavaScript and React.</p>
     </footer>
+
+    <!-- THEME SWITCHER -->
 
     <script>
         const themeToggle = document.getElementById("theme-toggle");
@@ -535,6 +976,337 @@
                 updateThemeButton("light");
             }
         });
+    </script>
+
+    <!-- REACT SKILLS AND PROJECT FILTER -->
+
+    <script type="module">
+        import React, { useState } from "react";
+        import { createRoot } from "react-dom/client";
+
+        const h = React.createElement;
+
+        const skills = [
+            "All",
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "Python",
+            "Semantic HTML",
+            "Responsive Design",
+            "CSS Flexbox & Grid",
+            "Git & GitHub",
+            "Web Accessibility",
+            "React"
+        ];
+
+        const projects = [
+            {
+                number: "01 / FINANCE APPLICATION",
+                symbol: "◈",
+                title: "FINORA — Personal Finance Management System",
+                description:
+                    "A personal finance management application developed with Ankhorgil. It helps users track income and expenses, manage transactions, and organize their finances.",
+                tags: ["HTML5", "CSS3", "JavaScript"],
+                links: [
+                    {
+                        label: "Explore Live App ↗",
+                        url: "https://the-anar.github.io/WEB-programming/FINORA-PROJECT/app/index.html"
+                    },
+                    {
+                        label: "Source Code ↗",
+                        url: "https://github.com/The-Anar/WEB-programming"
+                    }
+                ]
+            },
+            {
+                number: "02 / WEB DEVELOPMENT",
+                symbol: "⌘",
+                title: "Web Programming Portfolio",
+                description:
+                    "My coursework portfolio containing weekly topics, exercises, assignments, and practical web development projects from Gachon University.",
+                tags: [
+                    "HTML5",
+                    "CSS3",
+                    "JavaScript",
+                    "Web Accessibility",
+                    "Git & GitHub"
+                ],
+                links: [
+                    {
+                        label: "Live Website ↗",
+                        url: "https://the-anar.github.io/WEB-programming/"
+                    },
+                    {
+                        label: "Source Code ↗",
+                        url: "https://github.com/The-Anar/WEB-programming"
+                    }
+                ]
+            },
+            {
+                number: "03 / GIT & GITHUB",
+                symbol: "⌘",
+                title: "Week 9 Homework Website",
+                description:
+                    "A published homework homepage created to practice Git, GitHub repositories, commits, and GitHub Pages.",
+                tags: ["Git & GitHub", "Responsive Design"],
+                links: [
+                    {
+                        label: "Live Website ↗",
+                        url: "https://the-anar.github.io/webpro-w9/"
+                    },
+                    {
+                        label: "Source Code ↗",
+                        url: "https://github.com/The-Anar/webpro-w9"
+                    }
+                ]
+            },
+            {
+                number: "04 / PERSONAL PROJECT",
+                symbol: "✧",
+                title: "Personal Portfolio",
+                description:
+                    "My personal website introducing my background, technical skills, and development progress as a Computer Engineering student.",
+                tags: [
+                    "HTML5",
+                    "CSS3",
+                    "Responsive Design",
+                    "CSS Flexbox & Grid"
+                ],
+                links: [
+                    {
+                        label: "GitHub Repository ↗",
+                        url: "https://github.com/The-Anar/portfolio"
+                    }
+                ]
+            },
+            {
+                number: "05 / REACT APPLICATION",
+                symbol: "⚛",
+                title: "Week 13 #1 — React Forms",
+                description:
+                    "A React application built for the Week 13 Forms and Controlled Components coursework.",
+                tags: ["React", "JavaScript"],
+                links: [
+                    {
+                        label: "Live Application ↗",
+                        url: "https://the-anar.github.io/WEB-programming/Week13-1-React-Forms/"
+                    },
+                    {
+                        label: "Coursework ↗",
+                        url: "https://the-anar.github.io/WEB-programming/Week%2013%20%231/index.html"
+                    }
+                ]
+            },
+            {
+                number: "06 / REACT ROUTER",
+                symbol: "⚛",
+                title: "Week 13 #2 — React Router & Navigation",
+                description:
+                    "Coursework covering React Router, navigation, and multi-page application structure.",
+                tags: ["React", "JavaScript"],
+                links: [
+                    {
+                        label: "Coursework ↗",
+                        url: "https://the-anar.github.io/WEB-programming/Week%2013%20%232/index.html"
+                    }
+                ]
+            }
+        ];
+
+        function matchesSkill(project, skill) {
+            if (skill === "All") return true;
+
+            if (skill === "Semantic HTML") {
+                return project.tags.includes("HTML5");
+            }
+
+            if (skill === "CSS Flexbox & Grid") {
+                return project.tags.includes("CSS3");
+            }
+
+            if (skill === "Python") {
+                return false;
+            }
+
+            if (skill === "Responsive Design") {
+                return project.tags.includes("Responsive Design");
+            }
+
+            return project.tags.includes(skill);
+        }
+
+        function ProjectCard({ project }) {
+            return h(
+                "article",
+                { className: "project-card" },
+
+                h(
+                    "div",
+                    { className: "project-top" },
+                    h("span", { className: "project-number" }, project.number),
+                    h("span", { className: "project-symbol", "aria-hidden": "true" }, project.symbol)
+                ),
+
+                h("h3", null, project.title),
+
+                h("p", null, project.description),
+
+                h(
+                    "div",
+                    { className: "project-tags" },
+                    project.tags.map(tag =>
+                        h("span", { key: tag }, tag)
+                    )
+                ),
+
+                h(
+                    "div",
+                    { className: "project-links" },
+                    project.links.map(link =>
+                        h(
+                            "a",
+                            {
+                                key: link.label,
+                                href: link.url,
+                                target: "_blank",
+                                rel: "noopener noreferrer"
+                            },
+                            link.label
+                        )
+                    )
+                )
+            );
+        }
+
+        function PortfolioApp() {
+            const [activeSkill, setActiveSkill] = useState("All");
+
+            const filteredProjects = projects.filter(project =>
+                matchesSkill(project, activeSkill)
+            );
+
+            return h(
+                React.Fragment,
+                null,
+
+                h(
+                    "section",
+                    {
+                        className: "content-section",
+                        id: "skills"
+                    },
+
+                    h(
+                        "div",
+                        { className: "section-heading" },
+                        h("span", { className: "section-label" }, "02 / Skills"),
+                        h("h2", null, "My technical toolkit."),
+                        h(
+                            "p",
+                            { className: "section-description" },
+                            "Technologies and concepts I've been learning through my Web Programming coursework. Select a skill to explore related projects."
+                        )
+                    ),
+
+                    h(
+                        "div",
+                        { className: "skills-panel" },
+
+                        h(
+                            "div",
+                            {
+                                className: "skills-list",
+                                role: "group",
+                                "aria-label": "Filter projects by skill"
+                            },
+
+                            skills.map(skill =>
+                                h(
+                                    "button",
+                                    {
+                                        key: skill,
+                                        type: "button",
+                                        className: "filter-button",
+                                        "aria-pressed": activeSkill === skill,
+                                        onClick: () => setActiveSkill(skill)
+                                    },
+                                    skill
+                                )
+                            )
+                        ),
+
+                        h(
+                            "p",
+                            { className: "skills-hint" },
+                            "Click a category to filter projects below."
+                        )
+                    )
+                ),
+
+                h(
+                    "section",
+                    {
+                        className: "content-section",
+                        id: "projects"
+                    },
+
+                    h(
+                        "div",
+                        { className: "section-heading" },
+                        h("span", { className: "section-label" }, "03 / Selected Work"),
+                        h("h2", null, "Things I've built."),
+                        h(
+                            "p",
+                            { className: "section-description" },
+                            "A selection of my coursework and development projects. Each project represents something I've learned and built along the way."
+                        )
+                    ),
+
+                    h(
+                        "div",
+                        { className: "projects-topline" },
+                        h(
+                            "span",
+                            { className: "filter-status", "aria-live": "polite" },
+                            activeSkill === "All"
+                                ? `Showing all ${filteredProjects.length} projects`
+                                : `Showing ${filteredProjects.length} project${filteredProjects.length === 1 ? "" : "s"} for ${activeSkill}`
+                        )
+                    ),
+
+                    h(
+                        "div",
+                        {
+                            className: "projects-grid",
+                            "aria-live": "polite"
+                        },
+
+                        filteredProjects.length > 0
+                            ? filteredProjects.map(project =>
+                                h(ProjectCard, {
+                                    key: project.title,
+                                    project
+                                })
+                            )
+                            : h(
+                                "div",
+                                { className: "empty-state" },
+                                h("h3", null, "No projects found yet."),
+                                h(
+                                    "p",
+                                    null,
+                                    `I haven't added a project tagged with ${activeSkill} yet.`
+                                )
+                            )
+                    )
+                )
+            );
+        }
+
+        createRoot(
+            document.getElementById("react-portfolio")
+        ).render(h(PortfolioApp));
     </script>
 
 </body>
